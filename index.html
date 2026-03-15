@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unsplash Image Search | Stunning Photography</title>
+    <meta name="description" content="Search for beautiful, high-resolution images from Unsplash.">
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-camera-retro"></i>
+                <span>Pixel<span class="highlight">Wave</span></span>
+            </div>
+            <div class="nav-actions">
+                <button id="favorites-toggle" class="nav-btn" title="View Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="count hidden">0</span>
+                </button>
+                <button id="theme-toggle" class="nav-btn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero-title">Discover the World in <span class="highlight">Pixels</span></h1>
+            <p class="hero-subtitle">High-resolution images from creators around the globe.</p>
+            
+            <div class="search-container">
+                <form id="search-form" class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="Search for captivating images (e.g., Space, Nature, Cyberpunk)..." 
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>Orientation:</label>
+                        <select id="filter-orientation">
+                            <option value="">All</option>
+                            <option value="landscape">Landscape</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="squarish">Squarish</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sort By:</label>
+                        <select id="filter-sort">
+                            <option value="relevant">Relevant</option>
+                            <option value="latest">Latest</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Skeleton Loading State (Initially Hidden) -->
+        <div id="gallery-skeleton" class="gallery hidden">
+            <!-- Skeletons will be injected here -->
+        </div>
+
+        <!-- Error State -->
+        <div id="error-message" class="error-message hidden">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <p id="error-text">Something went wrong.</p>
+            <button id="retry-btn">Try Again</button>
+        </div>
+
+        <!-- Image Gallery Grid -->
+        <div id="image-gallery" class="gallery">
+            <div class="empty-state">
+                <i class="fa-solid fa-image"></i>
+                <p>Start your journey by searching for something beautiful...</p>
+            </div>
+        </div>
+
+        <!-- Load More Section -->
+        <div class="load-more-container hidden" id="load-more-section">
+            <button id="load-more-btn" class="btn primary-btn">
+                <span>Load More</span>
+                <i class="fa-solid fa-circle-notch fa-spin hidden" id="load-more-spinner"></i>
+                <i class="fa-solid fa-arrow-down" id="load-more-icon"></i>
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal for Image Details -->
+    <div id="image-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img id="modal-image" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <div class="modal-header">
+                        <div class="photographer-info" id="modal-photographer">
+                            <!-- Injected -->
+                        </div>
+                        <div class="modal-actions">
+                            <button class="action-btn" id="modal-like-btn" title="Add to Favorites">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+                            <a href="" id="modal-download-link" class="action-btn" title="Download" download target="_blank">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <p id="modal-description" class="modal-description"></p>
+                    <div id="modal-details" class="modal-details-grid">
+                        <!-- Location, Date, Exif data if available -->
+                    </div>
+                    <div id="modal-tags" class="tags-container">
+                        <!-- Tags -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-to-top" class="scroll-btn hidden">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="container footer-content">
+            <p>Made with ✨ for photographers and explorers.</p>
+            <p>Powered by <a href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Unsplash API</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
